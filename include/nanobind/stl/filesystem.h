@@ -71,7 +71,9 @@ struct type_caster<std::filesystem::path> {
         return success;
     }
 
-    NB_TYPE_CASTER(std::filesystem::path, io_name("str | os.PathLike", "pathlib.Path"))
+    NB_TYPE_CASTER(std::filesystem::path,
+                   io_name("str | bytes | os.PathLike[str] | os.PathLike[bytes]",
+                           "pathlib.Path"))
 
 private:
     static str to_py_str(const std::string &s) {

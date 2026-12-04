@@ -242,9 +242,11 @@ PyObject *obj_vectorcall_ex(nb_internals *, PyObject *base, call_arg *args,
 
     // Pass 2: fill the stack, whose entries borrow from the 'call_arg' array
     // and the containers created above, and 'kwnames'. 'stack[0]' is the
-    // writable slot required by PEP 590.
-    stack = (PyObject **) alloca((nargs + nkwargs + 1) * sizeof(PyObject *));
+    // writable slot required by PEP 590; 'stack[1]' is zero-initialized so
+    // 'stack + 1' always points to initialized storage (even with 0 args).
+    stack = (PyObject **) alloca((nargs + nkwargs + 2) * sizeof(PyObject *));
     stack[0] = nullptr;
+    stack[1] = nullptr;
     pos = stack + 1;
     kw = pos + nargs;
 

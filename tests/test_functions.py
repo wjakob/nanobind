@@ -233,6 +233,7 @@ def test11b_call_expansion():
         return args, kwargs
 
     # '*' accepts any iterable, '**' any mapping (as in Python)
+    assert t.test_call_star(f, []) == ((), {})
     assert t.test_call_star(f, [1, 2]) == ((1, 2), {})
     assert t.test_call_star(f, (i for i in range(3))) == ((0, 1, 2), {})
     assert t.test_call_star(f, {"a": 1}) == (("a",), {})
@@ -240,8 +241,10 @@ def test11b_call_expansion():
     with pytest.raises(TypeError, match="not iterable"):
         t.test_call_star(f, 1)
 
+    assert t.test_call_dstar(f, {}) == ((), {})
     assert t.test_call_dstar(f, {"a": 1}) == ((), {"a": 1})
     assert t.test_call_dstar(f, types.MappingProxyType({"a": 1})) == ((), {"a": 1})
+    assert t.test_call_star_dstar(f, (), {}) == ((), {})
     with pytest.raises(TypeError, match="must be a mapping"):
         t.test_call_dstar(f, 1)
     with pytest.raises(TypeError, match="keywords must be strings"):

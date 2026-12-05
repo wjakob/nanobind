@@ -932,6 +932,7 @@
 -U __PyArg_Parse_SizeT
 -U __PyArg_VaParseTupleAndKeywords_SizeT
 -U __PyArg_VaParse_SizeT
+-U __PyBytes_Resize
 -U __PyErr_BadInternalCall
 -U __PyInterpreterState_Get
 -U __PyObject_CallFunction_SizeT

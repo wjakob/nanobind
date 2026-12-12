@@ -413,7 +413,7 @@ template <typename T, typename... Ts> struct type_caster<typed<T, Ts...>> {
         if (!caster.from_python(src, flags_for_local_caster<T>(flags), cleanup) ||
             !caster.template can_cast<T>())
             return false;
-        value = caster.operator cast_t<T>();
+        value = caster.operator ::nanobind::detail::cast_t<T>();
         return true;
     }
 
@@ -590,13 +590,13 @@ T cast_impl(handle h) {
              caster.template can_cast<T>();
         if (!rv)
             detail::raise_python_or_cast_error();
-        return caster.operator cast_t<T>();
+        return caster.operator ::nanobind::detail::cast_t<T>();
     } else {
         rv = caster.from_python(h.ptr(), cast_flags::manual, nullptr) &&
              caster.template can_cast<T>();
         if (!rv)
             detail::raise_python_or_cast_error();
-        return caster.operator cast_t<T>();
+        return caster.operator ::nanobind::detail::cast_t<T>();
     }
 }
 
@@ -621,14 +621,14 @@ bool try_cast_impl(handle h, T &out) noexcept {
                                 &cleanup) &&
              caster.template can_cast<T>();
         if (rv) {
-            out = caster.operator cast_t<T>();
+            out = caster.operator ::nanobind::detail::cast_t<T>();
         }
         cleanup.release(); // 'from_python' is 'noexcept', so this always runs
     } else {
         rv = caster.from_python(h.ptr(), cast_flags::manual, nullptr) &&
              caster.template can_cast<T>();
         if (rv) {
-            out = caster.operator cast_t<T>();
+            out = caster.operator ::nanobind::detail::cast_t<T>();
         }
     }
 

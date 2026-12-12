@@ -92,7 +92,7 @@ template <typename... Ts> struct type_caster<std::tuple<Ts...>> {
         return (std::get<Is>(casters).template can_cast<Ts>() && ...);
     }
     template <size_t... Is> Value cast_impl(std::index_sequence<Is...>) {
-        return Value(std::get<Is>(casters).operator cast_t<Ts>()...);
+        return Value(std::get<Is>(casters).operator ::nanobind::detail::cast_t<Ts>()...);
     }
 
     std::tuple<make_caster<Ts>...> casters;

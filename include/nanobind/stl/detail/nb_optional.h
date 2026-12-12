@@ -31,7 +31,7 @@ struct optional_caster {
             !caster.template can_cast<T>())
             return false;
 
-        value.emplace(caster.operator cast_t<T>());
+        value.emplace(caster.operator ::nanobind::detail::cast_t<T>());
 
         return true;
     }

@@ -74,8 +74,8 @@ template <typename T1, typename T2> struct type_caster<std::pair<T1, T2>> {
 
     /// Return the constructed tuple by copying from the sub-casters
     explicit operator Value() {
-        return Value(caster1.operator cast_t<T1>(),
-                     caster2.operator cast_t<T2>());
+        return Value(caster1.operator ::nanobind::detail::cast_t<T1>(),
+                     caster2.operator ::nanobind::detail::cast_t<T2>());
     }
 
     Caster1 caster1;

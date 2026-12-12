@@ -78,7 +78,7 @@ struct type_caster<std::variant<Ts...>>
             !caster.template can_cast<T>())
             return false;
 
-        this->store(caster.operator cast_t<T>());
+        this->store(caster.operator ::nanobind::detail::cast_t<T>());
 
         return true;
     }

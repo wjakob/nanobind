@@ -31,7 +31,7 @@ template <typename Array, typename Entry, size_t Size> struct array_caster {
                     break;
                 }
 
-                value[i] = caster.operator cast_t<Entry>();
+                value[i] = caster.operator ::nanobind::detail::cast_t<Entry>();
             }
         }
 

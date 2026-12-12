@@ -49,8 +49,8 @@ template <typename Dict, typename Key, typename Val> struct dict_caster {
                 break;
             }
 
-            value.emplace(key_caster.operator cast_t<Key>(),
-                          val_caster.operator cast_t<Val>());
+            value.emplace(key_caster.operator ::nanobind::detail::cast_t<Key>(),
+                          val_caster.operator ::nanobind::detail::cast_t<Val>());
         }
 
         Py_XDECREF(temp);

@@ -50,7 +50,7 @@ template <typename Set, typename Key> struct set_caster {
                 break;
             }
 
-            value.emplace(key_caster.operator cast_t<Key>());
+            value.emplace(key_caster.operator ::nanobind::detail::cast_t<Key>());
             Py_DECREF(key);
         }
 

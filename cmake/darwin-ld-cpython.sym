@@ -840,6 +840,7 @@
 -U _PyUnicode_InternInPlace
 -U _PyUnicode_IsIdentifier
 -U _PyUnicode_Join
+-U _PyUnicode_New
 -U _PyUnicode_Partition
 -U _PyUnicode_RPartition
 -U _PyUnicode_RSplit
@@ -932,6 +933,7 @@
 -U __PyArg_Parse_SizeT
 -U __PyArg_VaParseTupleAndKeywords_SizeT
 -U __PyArg_VaParse_SizeT
+-U __PyByteArray_empty_string
 -U __PyBytes_Resize
 -U __PyErr_BadInternalCall
 -U __PyInterpreterState_Get

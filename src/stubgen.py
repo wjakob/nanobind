@@ -896,7 +896,9 @@ class StubGen:
             annotation = re.sub(r"dtype=(\w+)", r"dtype='\1'", annotation)
 
         # Turn shape notation into a valid Python type expression
-        annotation = annotation.replace("*", "None").replace("(None)", "(None,)")
+        annotation = annotation.replace("*", "None")
+        # A one-dimensional shape needs a trailing comma to form a tuple.
+        annotation = re.sub(r"shape=\((\d+|None)\)", r"shape=(\1,)", annotation)
 
         if annotation:
             annotated = self.bind("typing", "Annotated")
